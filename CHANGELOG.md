@@ -3,6 +3,18 @@
 Versões de desenvolvimento, uma por fase. Nenhuma foi publicada como release; o registro dos testes de cada uma está
 em [docs/TESTES.md](docs/TESTES.md).
 
+## Não lançado (blocos de outros mods com água)
+
+* API 5: `registerWaterHolder` deixa outro mod dizer quais blocos dele podem conter água e por quais faces ela não sai
+  ([docs/API.md](docs/API.md)).
+* Folhas contêm água, as vanilla e as de outros mods, e a guardam só para si: não escorre nem alimenta a água vizinha.
+* `World.breakBlock` (`func_147480_a`) deixa a água de um bloco que a contém. Ao quebrar o bloco,
+  a água que fica já escorre, sem esperar um vizinho mudar.
+* Terra arada fica molhada e cana-de-açúcar fica de pé com a água de um bloco que a contém.
+* Pôr ou tirar a água de um bloco (balde, API) avisa os vizinhos: a água que saía dele seca sem esperar outra mudança.
+* Uma seção do chunk só ganha o segundo passe de render (sem Angelica) quando algum bloco dela contém água.
+* A mudança de água de uma célula deixa de escrever uma linha por bloco no log do cliente (agora em nível debug).
+
 ## Não lançado (correção do ícone da água no WDMla)
 
 * O ícone da água volta a sair azul em quem desenha o ícone **fora** do mundo: tooltip do WAILA/WDMla, NEI, prévia de

@@ -33,7 +33,7 @@ public abstract class MixinBlockLiquid_Water extends Block {
         @Share("hosted") LocalBooleanRef hosted) {
         Block block = original.call(world, x, y, z);
         boolean water = this.blockMaterial == Material.water && block.getMaterial() != Material.water
-            && WaterSeams.hosted(world, x, y, z, block);
+            && WaterSeams.feeds(world, x, y, z, block);
         hosted.set(water);
         return water ? (Block) (Object) this : block;
     }

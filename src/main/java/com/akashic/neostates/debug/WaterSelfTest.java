@@ -488,6 +488,51 @@ public final class WaterSelfTest {
             w.isAirBlock(x + 1, y, z) && w.getBlock(x - 1, y, z)
                 .getMaterial() == Material.water);
 
+        // 12c. leaves hold water and keep it to themselves: whole cubes in 1.21.1
+        clear(true);
+        x = this.bx + 4;
+        z = this.bz + 4;
+        w.setBlock(x, y, z, Blocks.water, 0, 2);
+        w.setBlock(x, y, z, Blocks.leaves, 4, 2);
+        check("folhas colocadas em água fonte nascem com água", logged(x, y, z));
+        WaterTicks.spreadNow(w, x, y, z);
+        check(
+            "folhas com água não vazam",
+            w.isAirBlock(x + 1, y, z) && w.isAirBlock(x - 1, y, z)
+                && w.isAirBlock(x, y, z + 1)
+                && w.isAirBlock(x, y, z - 1));
+        w.setBlock(x + 1, y, z, Blocks.flowing_water, 1, 2);
+        Blocks.flowing_water.updateTick(w, x + 1, y, z, w.rand);
+        check(
+            "folhas com água não alimentam a água vizinha",
+            w.getBlock(x + 1, y, z)
+                .getMaterial() != Material.water || w.getBlockMetadata(x + 1, y, z) != 1);
+        w.func_147480_a(x, y, z, false);
+        check(
+            "breakBlock deixa a água, pronta para escorrer",
+            w.getBlock(x, y, z) == Blocks.flowing_water && w.getBlockMetadata(x, y, z) == 0);
+
+        // 12d. what looks for water beside it finds the water a block holds
+        clear(true);
+        x = this.bx + 2;
+        z = this.bz + 4;
+        w.setBlock(x, y, z, Blocks.sand, 0, 2);
+        w.setBlock(x + 1, y, z, Blocks.stone_slab, 0, 2);
+        check("cana não fica ao lado de laje seca", !Blocks.reeds.canPlaceBlockAt(w, x, y + 1, z));
+        NeoStates.setWaterlogged(w, x + 1, y, z, true);
+        check("cana fica ao lado de laje com água", Blocks.reeds.canPlaceBlockAt(w, x, y + 1, z));
+        w.setBlock(x, y, z, Blocks.air, 0, 2);
+        w.setBlock(x + 5, y, z, Blocks.farmland, 0, 2);
+        Blocks.farmland.updateTick(w, x + 5, y, z, w.rand);
+        check("terra arada a 4 blocos de laje com água fica molhada", w.getBlockMetadata(x + 5, y, z) == 7);
+        NeoStates.setWaterlogged(w, x + 1, y, z, false);
+        Blocks.farmland.updateTick(w, x + 5, y, z, w.rand);
+        check("sem a água, a terra arada seca", w.getBlockMetadata(x + 5, y, z) == 6);
+        NeoStates.setWaterlogged(w, x + 1, y, z, true);
+        w.setBlock(x + 2, y, z, Blocks.water, 1, 2);
+        NeoStates.setWaterlogged(w, x + 1, y, z, false);
+        check("tirar a água avisa a água vizinha, que volta a correr", w.getBlock(x + 2, y, z) == Blocks.flowing_water);
+
         // 13. old light under water is brought up to date: 1 less per block of water, straight down and sideways
         clear(true);
         relightCheck();

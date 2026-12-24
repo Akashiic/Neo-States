@@ -21,6 +21,12 @@ public final class WaterLayer {
         return WaterBits.get(((WaterSection) section).neostates$getWater(), WaterBits.index(x, y, z));
     }
 
+    /** Whether any block of the section holds water. */
+    public static boolean any(Chunk chunk, int sectionY) {
+        ExtendedBlockStorage section = Sections.section(chunk, sectionY);
+        return section != null && ((WaterSection) section).neostates$getWater() != null;
+    }
+
     public static boolean get(World world, int x, int y, int z) {
         if (!world.blockExists(x, y, z)) {
             return false;

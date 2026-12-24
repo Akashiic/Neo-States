@@ -7,4 +7,9 @@ public interface HolderFlag {
     byte neostates$holder();
 
     void neostates$holder(byte value);
+
+    /** The closed faces a mod registered for this block, by metadata; null when it registered none. */
+    int[] neostates$closedFaces();
+
+    void neostates$closedFaces(int[] value);
 }

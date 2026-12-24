@@ -57,6 +57,25 @@ class HolderShapesTest {
     }
 
     @Test
+    void leavesAreClosedAllRound() {
+        for (int meta = 0; meta < 16; meta++) {
+            assertEquals(HolderShapes.ALL_FACES, closedFaces(HolderShapes.LEAVES, meta));
+        }
+    }
+
+    @Test
+    void aRegisteredTableAnswersByMetadataAndItsLastEntryForTheRest() {
+        int[] table = { 1 << 2, 1 << 3 };
+        assertEquals(1 << 2, HolderShapes.closedFaces(table, 0));
+        assertEquals(1 << 3, HolderShapes.closedFaces(table, 1));
+        assertEquals(1 << 3, HolderShapes.closedFaces(table, 15));
+        assertEquals(1 << 3, HolderShapes.closedFaces(table, 40000));
+        assertEquals(1, HolderShapes.closedFaces(new int[] { 1 }, 7));
+        // bits past the six faces mean nothing
+        assertEquals(HolderShapes.ALL_FACES, HolderShapes.closedFaces(new int[] { -1 }, 0));
+    }
+
+    @Test
     void theRestIsOpenAllRound() {
         for (int meta = 0; meta < 16; meta++) {
             assertEquals(0, closedFaces(HolderShapes.NONE, meta));

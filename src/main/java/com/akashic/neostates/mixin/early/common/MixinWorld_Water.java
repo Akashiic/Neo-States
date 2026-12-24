@@ -40,13 +40,25 @@ public abstract class MixinWorld_Water {
     public abstract boolean setBlock(int x, int y, int z, Block block, int meta, int flags);
 
     // --- breaking a block that holds water leaves the water (1.21.1's removeBlock) ---
+    // As flowing water: a source closed in by its block never flowed, and still water waits for a neighbour to change.
 
     @Inject(method = "setBlockToAir(III)Z", at = @At("HEAD"), cancellable = true)
     private void neostates$leaveTheWater(int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         World self = (World) (Object) this;
         if (WaterLayer.get(self, x, y, z)) {
-            cir.setReturnValue(this.setBlock(x, y, z, Blocks.water, 0, 3));
+            cir.setReturnValue(this.setBlock(x, y, z, Blocks.flowing_water, 0, 3));
         }
+    }
+
+    /**
+     * {@code breakBlock}, the breaking that is not a player's (a support that is gone, a mob): it writes air itself.
+     */
+    @WrapOperation(
+        method = "func_147480_a",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;II)Z"))
+    private boolean neostates$breakIntoTheWater(World world, int x, int y, int z, Block air, int meta, int flags,
+        Operation<Boolean> original) {
+        return original.call(world, x, y, z, WaterLayer.get(world, x, y, z) ? Blocks.flowing_water : air, meta, flags);
     }
 
     // --- a neighbour changed: the hosted source may have somewhere to go ---

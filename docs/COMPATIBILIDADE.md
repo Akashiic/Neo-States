@@ -270,6 +270,7 @@ Blocos dele que são waterloggable no 1.21.1: `BaseSlab`, `BaseStairs`, `BaseWal
 `BlockIronTrapdoor`, `BlockCopperTrapdoor`, `BlockWoodFence`, `BlockModernWoodFence`, `BlockWoodFenceGate`,
 `BlockChain`, `BlockLightningRod`, `BlockMangroveRoots`, `BlockBarrier`, `BlockLight`, `BlockLantern`,
 `BlockPointedDripstone`, `BlockAmethystCluster`, `BlockGlowLichen`, `BlockWoodSign`, `BlockCopperGrate`.
+O Et Futurum Chrono registra os dele por `NeoStates.registerWaterHolder` (API 5).
 
 ## Galacticraft
 
