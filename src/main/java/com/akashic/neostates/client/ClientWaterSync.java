@@ -198,7 +198,7 @@ public final class ClientWaterSync {
             return false;
         }
         WaterLayer.set(chunk, message.x, message.y, message.z, message.water);
-        NeoStatesMod.LOG.info("Waterlogging at {} {} {}: {}.", message.x, message.y, message.z, message.water);
+        NeoStatesMod.LOG.debug("Waterlogging at {} {} {}: {}.", message.x, message.y, message.z, message.water);
         world.markBlockForUpdate(message.x, message.y, message.z);
         return true;
     }

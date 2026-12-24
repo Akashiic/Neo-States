@@ -215,8 +215,11 @@ public final class WaterTicks {
         BlockDynamicLiquid water = (BlockDynamicLiquid) Blocks.flowing_water;
         BlockDynamicLiquidInvoker flow = (BlockDynamicLiquidInvoker) water;
         int meta = world.getBlockMetadata(x, y, z);
-        int shape = HolderShapes.kind(host);
-        if (!HolderShapes.closed(shape, meta, 0) && flow.neostates$canFlowInto(world, x, y - 1, z)) {
+        int closed = HolderShapes.closedFaces(host, meta);
+        if (closed == HolderShapes.ALL_FACES) {
+            return;
+        }
+        if ((closed & 1) == 0 && flow.neostates$canFlowInto(world, x, y - 1, z)) {
             // a falling column, as a source over a hole makes
             if (BukkitFlow.allows(world, x, y, z, 0)) {
                 flow.neostates$flowInto(world, x, y - 1, z, 8);
@@ -225,10 +228,10 @@ public final class WaterTicks {
         }
         boolean[] sides = flow.neostates$optimalSides(world, x, y, z);
         // the water leaves through the faces the block leaves open (1.21.1's canPassThroughWall)
-        boolean west = sides[0] && !HolderShapes.closed(shape, meta, 4);
-        boolean east = sides[1] && !HolderShapes.closed(shape, meta, 5);
-        boolean north = sides[2] && !HolderShapes.closed(shape, meta, 2);
-        boolean south = sides[3] && !HolderShapes.closed(shape, meta, 3);
+        boolean west = sides[0] && (closed & 1 << 4) == 0;
+        boolean east = sides[1] && (closed & 1 << 5) == 0;
+        boolean north = sides[2] && (closed & 1 << 2) == 0;
+        boolean south = sides[3] && (closed & 1 << 3) == 0;
         if (west && BukkitFlow.allows(world, x, y, z, 4)) flow.neostates$flowInto(world, x - 1, y, z, 1);
         if (east && BukkitFlow.allows(world, x, y, z, 5)) flow.neostates$flowInto(world, x + 1, y, z, 1);
         if (north && BukkitFlow.allows(world, x, y, z, 2)) flow.neostates$flowInto(world, x, y, z - 1, 1);

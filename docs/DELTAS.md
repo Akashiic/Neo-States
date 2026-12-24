@@ -93,7 +93,7 @@ qualquer fazenda que conte com mobs afundando. Por isso a proposta é jogador pr
 | E-5 | Par dinâmico/estático | dois blocos, ticks de bloco | um bloco, fila `fluidTicks` | arquitetura | não portar; a Camada C precisa de ticks próprios |
 | E-6 | Espalhar para os lados ao descer | nunca | sim, com 3+ fontes vizinhas | **difere** | portar com flag **[A VERIFICAR o efeito em fazendas]** |
 | E-7 | Nível escrito no vizinho | `decay + 1` | o que o vizinho calcularia | difere por 1 tick | não portar |
-| E-8 | Passagem entre células | `material.blocksMovement()` | forma de colisão das faces | **difere** | portar só o caso waterlogged |
+| E-8 | Passagem entre células | `material.blocksMovement()` | forma de colisão das faces | **difere** | portar só o caso waterlogged (faces fechadas em `HolderShapes`; folhas são fechadas em todas) |
 | E-9 | Fluxo contra bloco waterloggable | destrói ou é barrado pelo material | barrado, sem destruir | **difere** | portar com a Camada C |
 | E-10 | Bloqueadores fixos | portas, placa de pé, escada, cana, portal | portas, placas (todas), escada, cana, coluna, portais | quase igual | não portar |
 | E-11 | Lava × água | `l <= 4` → cobblestone | regra por fonte e direção | difere | fora do escopo (o Crucible já altera) |

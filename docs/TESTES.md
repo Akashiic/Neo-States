@@ -373,3 +373,15 @@ Das Fases 1 e 2:
 * **shaders** (BSL e Complementary estão no pack): precisam de placa de vídeo de verdade para um resultado que valha;
 * biomas frios e de mods com cor própria (pântano e cor padrão foram vistos);
 * os plugins do servidor e o proxy (Velocity + ProtocolObelisk).
+
+## Registro de blocos, API 5 (2026-12-24)
+
+Fora do pack: servidor e cliente de desenvolvimento, sem Angelica, Neo States e Et Futurum Chrono.
+
+| Verificação | Resultado |
+|---|---|
+| 341 blocos do Chrono que guardam água, colocados em água fonte no servidor | passou: ficam com água, ela sai só pelas faces abertas, e quebrar deixa a fonte |
+| Folhas no autoteste: nascem com água, não vazam, não alimentam a vizinha | passou |
+| Balde em lanterna, grade de cobre, folhas, raízes de mangue e para-raios; água desenhada no cliente | passou |
+| Autoteste inteiro | 1 falha, a mesma do código anterior a esta mudança: `pulo no raso sai do chão, jogador como no cliente` |
+| Pack, Crucible, Angelica, dois jogadores | **não testado** |

@@ -488,6 +488,30 @@ public final class WaterSelfTest {
             w.isAirBlock(x + 1, y, z) && w.getBlock(x - 1, y, z)
                 .getMaterial() == Material.water);
 
+        // 12c. leaves hold water and keep it to themselves: whole cubes in 1.21.1
+        clear(true);
+        x = this.bx + 4;
+        z = this.bz + 4;
+        w.setBlock(x, y, z, Blocks.water, 0, 2);
+        w.setBlock(x, y, z, Blocks.leaves, 4, 2);
+        check("folhas colocadas em água fonte nascem com água", logged(x, y, z));
+        WaterTicks.spreadNow(w, x, y, z);
+        check(
+            "folhas com água não vazam",
+            w.isAirBlock(x + 1, y, z) && w.isAirBlock(x - 1, y, z)
+                && w.isAirBlock(x, y, z + 1)
+                && w.isAirBlock(x, y, z - 1));
+        w.setBlock(x + 1, y, z, Blocks.flowing_water, 1, 2);
+        Blocks.flowing_water.updateTick(w, x + 1, y, z, w.rand);
+        check(
+            "folhas com água não alimentam a água vizinha",
+            w.getBlock(x + 1, y, z)
+                .getMaterial() != Material.water || w.getBlockMetadata(x + 1, y, z) != 1);
+        w.func_147480_a(x, y, z, false);
+        check(
+            "breakBlock deixa a água, pronta para escorrer",
+            w.getBlock(x, y, z) == Blocks.flowing_water && w.getBlockMetadata(x, y, z) == 0);
+
         // 13. old light under water is brought up to date: 1 less per block of water, straight down and sideways
         clear(true);
         relightCheck();

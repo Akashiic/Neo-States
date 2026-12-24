@@ -30,6 +30,15 @@ public final class WaterSeams {
         return access instanceof WaterView && ((WaterView) access).neostates$water(x, y, z);
     }
 
+    /**
+     * Whether the water of the cell feeds the water around it. A block closed on every side (leaves) keeps it to
+     * itself: its neighbours neither take a level from it nor count it as one of two sources.
+     */
+    public static boolean feeds(World world, int x, int y, int z, Block block) {
+        return hosted(world, x, y, z, block)
+            && HolderShapes.closedFaces(block, world.getBlockMetadata(x, y, z)) != HolderShapes.ALL_FACES;
+    }
+
     /** The block a fluid query should see: water when the cell holds it, else the block that is there. */
     public static Block blockOrWater(IBlockAccess access, int x, int y, int z, Block block) {
         return hosted(access, x, y, z, block) ? Blocks.water : block;
