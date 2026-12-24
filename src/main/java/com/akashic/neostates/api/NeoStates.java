@@ -1,6 +1,7 @@
 package com.akashic.neostates.api;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -103,6 +104,8 @@ public final class NeoStates {
             if (water) {
                 WaterTicks.schedule(world, x, y, z);
             }
+            // as after any change of a block: water it fed dries up, and what waits for water sees it
+            world.notifyBlocksOfNeighborChange(x, y, z, Blocks.flowing_water);
         }
         return changed;
     }

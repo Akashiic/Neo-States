@@ -15,7 +15,7 @@ está carregado responde "sem fluido".
 | `boolean isWaterAt(IBlockAccess, x, y, z)` | 1 | há água na célula, em bloco de água **ou** dentro de um bloco |
 | `double surfaceY(IBlockAccess, x, y, z)` | 1 | a altura absoluta da superfície, como entidades e anzóis a veem; `NaN` sem fluido. Fonte: `y + 8/9`; célula sob mais fluido: `y + 1` |
 | `boolean isWaterlogged(World, x, y, z)` | 2 | o bloco da célula contém água |
-| `boolean setWaterlogged(World, x, y, z, boolean)` | 2 | põe ou tira a água de um bloco que pode contê-la; só no servidor; devolve se mudou. Sincroniza os clientes e agenda o fluxo |
+| `boolean setWaterlogged(World, x, y, z, boolean)` | 2 | põe ou tira a água de um bloco que pode contê-la; só no servidor; devolve se mudou. Sincroniza os clientes, avisa os blocos vizinhos e agenda o fluxo |
 | `boolean canHoldWater(Block)` | 3 | o bloco é dos que podem conter água (e `state.waterlogging` está ligado) |
 | `boolean isSourceAt(World, x, y, z)` | 4 | a célula é uma fonte: bloco de água no nível 0 ou bloco com água |
 | `boolean registerWaterHolder(Block)` | 5 | passa a aceitar água nesse bloco, qualquer que seja a classe dele; `false` para ar e líquidos |
