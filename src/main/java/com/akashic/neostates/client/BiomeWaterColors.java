@@ -11,7 +11,8 @@ import com.akashic.neostates.visual.WaterPalette;
  * loads, because the water colour is asked from the chunk meshing threads.
  * <p>
  * A vanilla biome gets the colour of the 1.21.1 biome it became. A biome of a mod gets the swamp colours when the
- * dictionary calls it a swamp, else the default under its own legacy multiplier.
+ * dictionary calls it a swamp, else the default under its own legacy multiplier. The biomes that Et Futurum Chrono
+ * adds have the colours of 26.4.1.
  */
 public final class BiomeWaterColors {
 
@@ -30,6 +31,13 @@ public final class BiomeWaterColors {
             BiomeGenBase biome = biomes[id];
             if (biome == null) {
                 w[id] = -1;
+                continue;
+            }
+            String newBiome = ChronoBiomes.nameOfNew(biome);
+            if (newBiome != null) {
+                w[id] = WaterPalette.waterOfNewBiome(newBiome);
+                f[id] = WaterPalette.fogOfNewBiome(newBiome);
+                c[id] = WaterPalette.hasCloserFog(newBiome);
                 continue;
             }
             BiomeGenBase base = baseOf(biome, biomes);

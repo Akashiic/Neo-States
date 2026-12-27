@@ -3,6 +3,12 @@
 Versões de desenvolvimento, uma por fase. Nenhuma foi publicada como release; o registro dos testes de cada uma está
 em [docs/TESTES.md](docs/TESTES.md).
 
+## Não lançado (biomas novos do Et Futurum Chrono)
+
+* Os biomas da superfície que o Chrono traz da 26.4.1 (bosque de cerejeiras, jardim pálido, manguezal, oceanos quente,
+  morno e frio, entre outros) têm a cor da água e da névoa debaixo d'água da 26.4.1. O Chrono continua opcional: sem
+  ele, ou com uma versão sem esses biomas, nada muda.
+
 ## Não lançado (blocos de outros mods com água)
 
 * API 5: `registerWaterHolder` deixa outro mod dizer quais blocos dele podem conter água e por quais faces ela não sai
