@@ -31,6 +31,7 @@ Comece por [docs/FASE-0.md](docs/FASE-0.md).
 | [docs/DELTAS.md](docs/DELTAS.md) | o que mudou e o que vale portar |
 | [docs/COMPATIBILIDADE.md](docs/COMPATIBILIDADE.md) | convivência com BelowCore, Player Backport, Kunftig, Angelica, Et Futurum, Crucible e os demais |
 | [docs/adr/](docs/adr/) | decisões de arquitetura |
+| [docs/FLATTENING.md](docs/FLATTENING.md) | ideia futura: block states de verdade no lugar de ID e metadata |
 
 ## Configuração
 
