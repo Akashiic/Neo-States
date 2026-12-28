@@ -10,6 +10,7 @@ import com.akashic.neostates.fluid.FluidPipeline;
 import com.akashic.neostates.light.WaterLight;
 import com.akashic.neostates.light.WaterRelight;
 import com.akashic.neostates.net.WaterNet;
+import com.akashic.neostates.water.BucketDispense;
 import com.akashic.neostates.water.WaterBuckets;
 import com.akashic.neostates.water.WaterSave;
 import com.akashic.neostates.water.WaterTicks;
@@ -66,6 +67,7 @@ public class NeoStatesMod {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         FluidPipeline.freeze();
+        BucketDispense.init();
         proxy.postInit();
     }
 

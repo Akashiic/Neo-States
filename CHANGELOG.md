@@ -3,6 +3,14 @@
 Versões de desenvolvimento, uma por fase. Nenhuma foi publicada como release; o registro dos testes de cada uma está
 em [docs/TESTES.md](docs/TESTES.md).
 
+## Não lançado (baldes e garrafas como na 26.4.1)
+
+* O balde vazio e a garrafa de vidro acham a água guardada num bloco mesmo quando a mira passa ao lado dele (grade,
+  corrente, cerca), e a garrafa enche com essa água.
+* A água despejada ao lado do bloco clicado entra num bloco que pode contê-la, em vez de quebrá-lo ou ser recusada. Num
+  bloco que já tem água o balde se esvazia sem efeito, e agachado o balde despeja ao lado, como na 26.4.1.
+* O ejetor enche e esvazia blocos que contêm água.
+
 ## Não lançado (biomas novos do Et Futurum Chrono)
 
 * Os biomas da superfície que o Chrono traz da 26.4.1 (bosque de cerejeiras, jardim pálido, manguezal, oceanos quente,

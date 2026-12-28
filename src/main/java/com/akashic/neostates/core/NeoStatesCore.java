@@ -46,6 +46,9 @@ public class NeoStatesCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
         mixins.add("common.MixinEntityArrow_Water");
         mixins.add("common.MixinBlockFarmland_Water");
         mixins.add("common.MixinBlock_BeachPlants");
+        mixins.add("common.MixinItem_WaterRay");
+        mixins.add("common.MixinItemGlassBottle_Water");
+        mixins.add("common.MixinItemBucket_Water");
         if (FMLLaunchHandler.side()
             .isClient()) {
             mixins.add("client.MixinBlockLiquid_GrayIcon");
