@@ -18,9 +18,7 @@ public abstract class MixinItemGlassBottle_Water {
 
     @WrapOperation(
         method = "onItemRightClick",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;"))
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlock(III)Lnet/minecraft/block/Block;"))
     private Block neostates$hostedWater(World world, int x, int y, int z, Operation<Block> original) {
         return NeoStates.isWaterlogged(world, x, y, z) ? Blocks.water : original.call(world, x, y, z);
     }
