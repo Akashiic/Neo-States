@@ -26,6 +26,9 @@ public final class WaterBuckets {
             || event.current == null) {
             return;
         }
+        if (event.current.getItem() == Items.water_bucket && event.entityPlayer.isSneaking()) {
+            return; // it goes beside the block, as in 1.21.1
+        }
         ItemStack result = use(event.world, target.blockX, target.blockY, target.blockZ, event.current);
         if (result != null) {
             event.result = result;
@@ -42,11 +45,11 @@ public final class WaterBuckets {
             return null;
         }
         boolean has = WaterLayer.get(world, x, y, z);
-        if (bucket.getItem() == Items.water_bucket && !has) {
+        if (bucket.getItem() == Items.water_bucket) {
             if (world.provider.isHellWorld) {
                 return null;
             }
-            write(world, x, y, z, true);
+            pour(world, x, y, z);
             return new ItemStack(Items.bucket);
         }
         if (bucket.getItem() == Items.bucket && has) {
@@ -54,6 +57,13 @@ public final class WaterBuckets {
             return new ItemStack(Items.water_bucket);
         }
         return null;
+    }
+
+    /** Fills a block that can hold water. One that is full already swallows the water too, as in 1.21.1. */
+    public static void pour(World world, int x, int y, int z) {
+        if (!WaterLayer.get(world, x, y, z)) {
+            write(world, x, y, z, true);
+        }
     }
 
     private static void write(World world, int x, int y, int z, boolean water) {
